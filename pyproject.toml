@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "foto-recog"
+version = "0.1.0"
+description = "Parallel multi-agent demo using the Claude Agent SDK: IMAP photo ingestion + human-activity vision classification."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "ARBES Technologies", email = "jduplak@arbes.com" }]
+license = { text = "MIT" }
+dependencies = [
+    "claude-agent-sdk>=0.1.0",
+    "anthropic>=0.40.0",
+    "imap-tools>=1.7.0",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+foto-recog = "foto_recog.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/foto_recog"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
